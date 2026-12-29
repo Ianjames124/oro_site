@@ -1,3 +1,8 @@
 .neon
 node_modules/
 dist/
+
+# Settings files with passwords and keys. Only the example is shared.
+.env
+.env.*
+!.env.example
