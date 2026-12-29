@@ -1,0 +1,36 @@
+# Render settings for OroConnect: the API and the administrator website.
+#
+# No key or password belongs in this file. Those are typed on each service's Environment page in Render, and
+# Render keeps them when this file is applied.
+services:
+  - type: web
+    runtime: node
+    name: oro_site
+    plan: free
+    region: oregon
+    repo: https://github.com/Ianjames124/oro_site
+    branch: main
+    autoDeployTrigger: commit
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start:production
+    # Does not touch the database. /health does, and would keep the free Neon database awake all month.
+    healthCheckPath: /livez
+    envVars:
+      # Signs sessions. Render creates it once and keeps it; replacing it signs everyone out.
+      - key: APP_SECRET
+        generateValue: true
+
+  - type: web
+    runtime: static
+    name: oroconnect-admin
+    repo: https://github.com/Ianjames124/oroconnect.frontend
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # Opening or refreshing a page such as /login must load the website.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
