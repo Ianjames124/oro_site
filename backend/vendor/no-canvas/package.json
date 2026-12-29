@@ -1,0 +1,7 @@
+{
+  "name": "@napi-rs/canvas",
+  "version": "1.0.13",
+  "description": "Empty on purpose: takes the place of the native image package that pdfjs-dist asks for. See ../README.md.",
+  "private": true,
+  "license": "UNLICENSED"
+}

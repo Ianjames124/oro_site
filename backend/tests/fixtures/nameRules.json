@@ -1,0 +1,1342 @@
+{
+ "about": "Made-up names. Checked by tests/nameRules.test.ts, scripts/dev-check-name-search.ts and frontend/src/admin-ui/nameSearch.test.mjs.",
+ "compare": [
+  {
+   "label": "capitals",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "DELA CRUZ",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Dela Cruz",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "small letters",
+   "a": {
+    "first_name": "MARIA",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "maria",
+    "middle_name": null,
+    "last_name": "santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "mixed case",
+   "a": {
+    "first_name": "mArIa",
+    "middle_name": null,
+    "last_name": "sAnToS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Maria",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "repeated and outer spaces",
+   "a": {
+    "first_name": "  JUAN ",
+    "middle_name": null,
+    "last_name": " DELA   CRUZ ",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Dela Cruz",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "non-breaking space",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "DELA\u00a0CRUZ",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Dela Cruz",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "tab and thin space",
+   "a": {
+    "first_name": "JUAN\t",
+    "middle_name": null,
+    "last_name": "DELA\u2009CRUZ",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Dela Cruz",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "zero-width space",
+   "a": {
+    "first_name": "JUAN\u200b",
+    "middle_name": null,
+    "last_name": "DELA CRUZ",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Dela Cruz",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "soft hyphen",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "SAN\u00adTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "byte order mark",
+   "a": {
+    "first_name": "\ufeffJUAN",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "direction mark",
+   "a": {
+    "first_name": "JUAN\u200e",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "capital \u00d1",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "PE\u00d1A",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "Pe\u00f1a",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "\u00d1 stored as two characters",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "PEN\u0303A",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "Pe\u00f1a",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "\u00d1 in two characters with a hidden one between",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "PEN\u200b\u0303A",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "Pe\u00f1a",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "\u00c9 stored as two characters",
+   "a": {
+    "first_name": "JOSE\u0301",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Jos\u00e9",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "all accented vowels",
+   "a": {
+    "first_name": "\u00c1\u00c9\u00cd\u00d3\u00da\u00dc",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "curly apostrophe",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "O\u2019BRIEN",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "O'Brien",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "other apostrophes",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "O\u02bcBRIEN",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "O`Brien",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "hyphenated name",
+   "a": {
+    "first_name": "ANNE-MARIE",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Anne-Marie",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "en dash",
+   "a": {
+    "first_name": "ANNE\u2013MARIE",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Anne-Marie",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "non-breaking hyphen",
+   "a": {
+    "first_name": "ANNE\u2011MARIE",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Anne-Marie",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "spaces around a hyphen",
+   "a": {
+    "first_name": "ANNE - MARIE",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Anne-Marie",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "Ma. with and without period",
+   "a": {
+    "first_name": "MA. TERESA",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ma Teresa",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "Ma. without a space",
+   "a": {
+    "first_name": "MA.TERESA",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ma. Teresa",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "Sta. with and without period",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "STA. ANA",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Sta Ana",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "middle initial with and without period",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": "S.",
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": "s",
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "JR. and Jr",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": "JR."
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "Jr"
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "JR and jr.",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": "JR"
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "jr."
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "comma before the suffix",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": ", Jr."
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "JR"
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "III and iii",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": "III"
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "iii"
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "a dash in an empty box",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": "-",
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "compound names",
+   "a": {
+    "first_name": "JUAN CARLOS",
+    "middle_name": "DE GUZMAN",
+    "last_name": "DE LOS SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan  Carlos",
+    "middle_name": "De Guzman",
+    "last_name": "De Los Santos",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "\u00c9 left out",
+   "a": {
+    "first_name": "JOS\u00c9",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Jose",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "first_name",
+     "kind": "similar"
+    }
+   ]
+  },
+  {
+   "label": "\u00d1 typed as N",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "PE\u00d1A",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "Pena",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "last_name",
+     "kind": "similar"
+    }
+   ]
+  },
+  {
+   "label": "DELA and DE LA",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "DELA CRUZ",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "De La Cruz",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "last_name",
+     "kind": "similar"
+    }
+   ]
+  },
+  {
+   "label": "apostrophe left out",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "O'BRIEN",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "OBrien",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "last_name",
+     "kind": "similar"
+    }
+   ]
+  },
+  {
+   "label": "hyphen or space",
+   "a": {
+    "first_name": "ANNE-MARIE",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Anne Marie",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "first_name",
+     "kind": "similar"
+    }
+   ]
+  },
+  {
+   "label": "Ma. and Maria",
+   "a": {
+    "first_name": "MA. TERESA",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Maria Teresa",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "first_name",
+     "kind": "similar"
+    }
+   ]
+  },
+  {
+   "label": "Sta. and Santa",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "STA. ANA",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Santa Ana",
+    "suffix": null
+   },
+   "outcome": "possible"
+  },
+  {
+   "label": "Junior and Jr.",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": "JUNIOR"
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "Jr."
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "suffix",
+     "kind": "similar"
+    }
+   ]
+  },
+  {
+   "label": "middle name left out",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": "SANTOS",
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "middle_name",
+     "kind": "missing"
+    }
+   ]
+  },
+  {
+   "label": "middle initial only",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": "SANTOS",
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": "S.",
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "middle_name",
+     "kind": "missing"
+    }
+   ]
+  },
+  {
+   "label": "suffix left out",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": "JR."
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "suffix",
+     "kind": "missing"
+    }
+   ]
+  },
+  {
+   "label": "suffix in the last-name box",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES JR.",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "Jr."
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "suffix",
+     "kind": "misplaced"
+    }
+   ]
+  },
+  {
+   "label": "suffix in the first-name box",
+   "a": {
+    "first_name": "JUAN JR",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "Jr."
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "suffix",
+     "kind": "misplaced"
+    }
+   ]
+  },
+  {
+   "label": "second first name left out",
+   "a": {
+    "first_name": "MARIA TERESA",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Maria",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "first_name",
+     "kind": "missing"
+    }
+   ]
+  },
+  {
+   "label": "second surname left out",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "REYES-SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible",
+   "differences": [
+    {
+     "field": "last_name",
+     "kind": "missing"
+    }
+   ]
+  },
+  {
+   "label": "second first name in the middle-name box",
+   "a": {
+    "first_name": "MARIA TERESA",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Maria",
+    "middle_name": "Teresa",
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible"
+  },
+  {
+   "label": "MARIA and MARIE",
+   "a": {
+    "first_name": "MARIA",
+    "middle_name": null,
+    "last_name": "SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Marie",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "different"
+  },
+  {
+   "label": "JR. and SR.",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": "JR."
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "Sr."
+   },
+   "outcome": "different",
+   "differences": [
+    {
+     "field": "suffix",
+     "kind": "different"
+    }
+   ]
+  },
+  {
+   "label": "Jr. and II",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": "JR."
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "II"
+   },
+   "outcome": "different",
+   "differences": [
+    {
+     "field": "suffix",
+     "kind": "different"
+    }
+   ]
+  },
+  {
+   "label": "misplaced suffix that disagrees",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES JR.",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": "Sr."
+   },
+   "outcome": "different",
+   "differences": [
+    {
+     "field": "suffix",
+     "kind": "different"
+    }
+   ]
+  },
+  {
+   "label": "other middle name",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": "SANTOS",
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": "LOPEZ",
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "different",
+   "differences": [
+    {
+     "field": "middle_name",
+     "kind": "different"
+    }
+   ]
+  },
+  {
+   "label": "other surname",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Santos",
+    "suffix": null
+   },
+   "outcome": "different"
+  },
+  {
+   "label": "one letter off",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "Reyez",
+    "suffix": null
+   },
+   "outcome": "different"
+  },
+  {
+   "label": "nickname",
+   "a": {
+    "first_name": "FRANCISCO",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Kiko",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "different"
+  },
+  {
+   "label": "only a particle in common",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "DE GUZMAN",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan",
+    "middle_name": null,
+    "last_name": "De Leon",
+    "suffix": null
+   },
+   "outcome": "different"
+  },
+  {
+   "label": "both names shortened",
+   "a": {
+    "first_name": "MARIA TERESA",
+    "middle_name": null,
+    "last_name": "REYES SANTOS",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Maria",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "different"
+  },
+  {
+   "label": "space before an apostrophe",
+   "a": {
+    "first_name": "NIÑA ROSE",
+    "middle_name": "SANTOS",
+    "last_name": "PEÑA-O'CAMPO",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Niña Rose",
+    "middle_name": "Santos",
+    "last_name": "Peña-O 'Campo",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "space after an apostrophe",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "O'CAMPO",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "O' Campo",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "spaces around a curly apostrophe",
+   "a": {
+    "first_name": "D'ANGELO",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "D ’ Angelo",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "equivalent"
+  },
+  {
+   "label": "space instead of an apostrophe",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "O'CAMPO",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "O Campo",
+    "suffix": null
+   },
+   "outcome": "possible"
+  },
+  {
+   "label": "space beside an apostrophe, other name",
+   "a": {
+    "first_name": "ANA",
+    "middle_name": null,
+    "last_name": "O'CAMPO",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Ana",
+    "middle_name": null,
+    "last_name": "O 'Campos",
+    "suffix": null
+   },
+   "outcome": "different"
+  },
+  {
+   "label": "nickname in single quotation marks",
+   "a": {
+    "first_name": "JUAN",
+    "middle_name": null,
+    "last_name": "REYES",
+    "suffix": null
+   },
+   "b": {
+    "first_name": "Juan 'Jun'",
+    "middle_name": null,
+    "last_name": "Reyes",
+    "suffix": null
+   },
+   "outcome": "possible"
+  }
+ ],
+ "people": [
+  {
+   "first_name": "JUAN",
+   "middle_name": null,
+   "last_name": "DELA CRUZ",
+   "suffix": "JR."
+  },
+  {
+   "first_name": "ANA",
+   "middle_name": "LOPEZ",
+   "last_name": "PE\u00d1A",
+   "suffix": null
+  },
+  {
+   "first_name": "ANA",
+   "middle_name": null,
+   "last_name": "O\u2019BRIEN",
+   "suffix": null
+  },
+  {
+   "first_name": "ANNE-MARIE",
+   "middle_name": null,
+   "last_name": "SANTOS",
+   "suffix": null
+  },
+  {
+   "first_name": "MA. TERESA",
+   "middle_name": null,
+   "last_name": "REYES",
+   "suffix": null
+  },
+  {
+   "first_name": "Jose\u0301",
+   "middle_name": null,
+   "last_name": "De La Cruz",
+   "suffix": null
+  },
+  {
+   "first_name": "SANTA",
+   "middle_name": null,
+   "last_name": "STA. ANA",
+   "suffix": null
+  }
+ ],
+ "search": [
+  {
+   "query": "Juan Dela Cruz",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "juan  dela cruz",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "Dela Cruz Juan",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "Dela Cruz, Juan",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "JUAN DELA CRUZ JR",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "juan dela cruz jr.",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "de la cruz",
+   "found": [
+    0,
+    5
+   ]
+  },
+  {
+   "query": "dela cruz",
+   "found": [
+    0,
+    5
+   ]
+  },
+  {
+   "query": "delacruz",
+   "found": [
+    0,
+    5
+   ]
+  },
+  {
+   "query": "pe\u00f1a",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "PENA",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "pen\u0303a",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "ana pe\u00f1a",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "O'Brien",
+   "found": [
+    2
+   ]
+  },
+  {
+   "query": "o\u2019brien",
+   "found": [
+    2
+   ]
+  },
+  {
+   "query": "OBrien",
+   "found": [
+    2
+   ]
+  },
+  {
+   "query": "Anne Marie",
+   "found": [
+    3
+   ]
+  },
+  {
+   "query": "anne\u2013marie",
+   "found": [
+    3
+   ]
+  },
+  {
+   "query": "annemarie",
+   "found": [
+    3
+   ]
+  },
+  {
+   "query": "ma teresa",
+   "found": [
+    4
+   ]
+  },
+  {
+   "query": "Ma. Teresa",
+   "found": [
+    4
+   ]
+  },
+  {
+   "query": "maria teresa",
+   "found": [
+    4
+   ]
+  },
+  {
+   "query": "jose",
+   "found": [
+    5
+   ]
+  },
+  {
+   "query": "Jos\u00e9",
+   "found": [
+    5
+   ]
+  },
+  {
+   "query": "santa ana",
+   "found": [
+    6
+   ]
+  },
+  {
+   "query": "sta. ana",
+   "found": [
+    6
+   ]
+  },
+  {
+   "query": "Marie Reyes",
+   "found": []
+  },
+  {
+   "query": "%",
+   "found": []
+  },
+  {
+   "query": "_",
+   "found": []
+  },
+  {
+   "query": "'",
+   "found": []
+  }
+ ]
+}

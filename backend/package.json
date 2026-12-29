@@ -1,0 +1,53 @@
+{
+  "name": "orocon-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-strip-types --env-file=.env scripts/serve.ts",
+    "build": "tsc -p .",
+    "start": "npm run dev",
+    "start:production": "node --experimental-strip-types scripts/serve-production.ts",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "node --env-file=.env scripts/http-smoke.ts",
+    "deploy": "neon deploy --env .env",
+    "db:inspect": "node --env-file=.env scripts/db-inspect.ts",
+    "db:verify": "node --env-file=.env scripts/db-verify-migrations.ts",
+    "db:migrate": "node --env-file=.env scripts/migrate.ts",
+    "db:migrate:dry": "node --env-file=.env scripts/migrate.ts --dry-run",
+    "db:seed-fees": "node --env-file=.env scripts/seed-fees.ts",
+    "smoke:http": "node --env-file=.env scripts/http-smoke.ts",
+    "smoke:pdf": "node --env-file=.env scripts/pdf-smoke.ts",
+    "sms:test": "node --experimental-strip-types --env-file=.env scripts/send-test-sms.ts",
+    "db:create-admin": "node --env-file=.env scripts/create-admin.ts",
+    "notifications:process": "node --env-file=.env scripts/process-notifications.ts",
+    "serve": "npm run dev",
+    "smoke:admin": "node --env-file=.env scripts/admin-smoke.ts",
+    "test:unit": "node --experimental-strip-types --env-file=.env --test \"tests/*.test.ts\" \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1191.0",
+    "@napi-rs/canvas": "file:vendor/no-canvas",
+    "@neon/functions": "^0.11.0",
+    "bcryptjs": "^3.0.3",
+    "hono": "^4.13.27",
+    "nodemailer": "^10.6.7",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "pg": "^8.23.1",
+    "ws": "^8.23.4",
+    "xlsx": "file:vendor/xlsx-0.20.3.tgz",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@neon/config": "^1.16.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@napi-rs/canvas": "$@napi-rs/canvas"
+  }
+}
