@@ -76,13 +76,16 @@ test("signals are read strictly and origins compared exactly", () => {
 });
 
 test("every route that changes something has a topic, or is known not to need one", () => {
-  const silent = [/^\/(?:login|logout|admin\/verify-otp|admin\/resend-otp)/, /^\/register\//, /^\/ocr\//, /^\/password\//, /^\/profile\//, /^\/services\/assistant/, /^\/admin\/alerts\//, /otp/];
+  const silent = [/^\/(?:login|logout|admin\/verify-otp|admin\/resend-otp)/, /^\/register\//, /^\/ocr\//, /^\/password\//, /^\/profile\//, /^\/services\/assistant/, /^\/admin\/alerts\//, /otp/,
+    // Reading and reviewing a file saves nothing. Only the final import adds residents.
+    /^\/admin\/masterlist-import(?:$|\/history$|\/:id$|\/:id\/review(?:\/|$))/];
   const routes = [...readFileSync(new URL("../src/routes.ts", import.meta.url), "utf8").matchAll(/app\.(?:post|put|patch|delete)\(\s*"([^"]+)"/g)].map((m) => m[1]);
   assert.ok(routes.length > 40);
   const missing = routes.filter((route) => topicFor(route.replace(":id", "7")) === null && !silent.some((pattern) => pattern.test(route)));
   assert.deepEqual(missing, []);
   assert.equal(topicFor("/appointment/announcement/create"), "announcements"); assert.equal(topicFor("/admin/document-type/fee"), "documents");
   assert.equal(topicFor("/register/email-otp/verify"), null); assert.equal(topicFor("/face/review/approve"), "residents");
+  assert.equal(topicFor("/admin/masterlist-import/abc/import"), "residents"); assert.equal(topicFor("/admin/masterlist-import/abc/review/rows"), null);
 });
 
 test.after(() => closeDatabase());

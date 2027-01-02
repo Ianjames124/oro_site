@@ -21,7 +21,7 @@ const RULES: readonly [RegExp, Topic][] = [
   [/^\/(?:documents?|admin\/documents?|admin\/document-(?:request|type))(?:\/|$)/, "documents"],
   [/^\/(?:appointment|admin\/officials)(?:\/|$)/, "appointments"],
   [/^\/(?:complaint|admin\/complaint)(?:\/|$)/, "complaints"],
-  [/^\/(?:register$|face\/|admin\/(?:residents?|enrichment|auto-approval)(?:\/|$))/, "residents"],
+  [/^\/(?:register$|face\/|admin\/(?:residents?|enrichment|auto-approval)(?:\/|$)|admin\/masterlist-import\/[^/]+\/import$)/, "residents"],
   [/^\/notifications\//, "messages"],
 ];
 
